@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>French Bulldog vs Boxer | Breed Comparison</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 50px 20px 40px;
+      text-align: center;
+      border-bottom: 2px solid #e94560;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #f5a623, #e94560, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+    .vs-badge {
+      display: inline-block;
+      background: #e94560;
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      width: 52px;
+      height: 52px;
+      line-height: 52px;
+      border-radius: 50%;
+      margin: 20px auto;
+      box-shadow: 0 0 20px rgba(233,69,96,0.6);
+    }
+
+    /* Main Grid */
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 16px 60px; }
+
+    .breed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .breed-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .breed-card:hover { transform: translateY(-4px); }
+
+    .breed-card.frenchie .card-header { background: linear-gradient(135deg, #f5a623, #f97316); }
+    .breed-card.boxer .card-header { background: linear-gradient(135deg, #6366f1, #a855f7); }
+
+    .card-header {
+      padding: 28px 24px 20px;
+      text-align: center;
+    }
+    .card-header .emoji { font-size: 64px; display: block; margin-bottom: 10px; }
+    .card-header h2 { font-size: 26px; font-weight: 800; color: white; letter-spacing: 1px; }
+    .card-header .tagline { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+    .card-body { padding: 24px; }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 15px; font-weight: 600; color: #f0f0f0; text-align: right; max-width: 55%; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-green { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge-yellow { background: rgba(234,179,8,0.2); color: #fbbf24; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #f87171; }
+    .badge-blue { background: rgba(99,102,241,0.2); color: #818cf8; }
+
+    /* Score bars */
+    .score-section {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .score-section h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #f0f0f0;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .score-item { margin-bottom: 20px; }
+    .score-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #aaa;
+    }
+    .score-bars { display: flex; gap: 8px; }
+    .bar-wrap { flex: 1; }
+    .bar-name { font-size: 11px; color: #666; margin-bottom: 4px; text-align: center; }
+    .bar-bg { background: rgba(255,255,255,0.08); border-radius: 6px; height: 10px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width 1s ease; }
+    .bar-fill.frenchie { background: linear-gradient(90deg, #f5a623, #f97316); }
+    .bar-fill.boxer { background: linear-gradient(90deg, #6366f1, #a855f7); }
+
+    /* Health Section */
+    .health-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .health-card {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .health-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .health-card.frenchie h3 { color: #f5a623; }
+    .health-card.boxer h3 { color: #a855f7; }
+
+    .health-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+      color: #ccc;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .health-item:last-child { border-bottom: none; }
+    .health-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .dot-red { background: #f87171; }
+    .dot-yellow { background: #fbbf24; }
+
+    /* Verdict */
+    .verdict {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      border: 1px solid rgba(233,69,96,0.3);
+    }
+    .verdict h3 { font-size: 22px; font-weight: 800; color: #e94560; margin-bottom: 20px; letter-spacing: 1px; }
+    .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .verdict-item {
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .verdict-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .verdict-item.frenchie h4 { color: #f5a623; }
+    .verdict-item.boxer h4 { color: #a855f7; }
+    .verdict-item p { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+    /* Footer */
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: #555; }
+
+    @media (max-width: 640px) {
+      .breed-grid, .health-grid, .verdict-grid { grid-template-columns: 1fr; }
+      .score-bars { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>French Bulldog vs Boxer</h1>
+    <p>A Complete Breed Comparison</p>
+    <div class="vs-badge">VS</div>
+  </div>
+
+  <div class="container">
+
+    <!-- Breed Cards -->
+    <div class="breed-grid">
+
+      <!-- French Bulldog -->
+      <div class="breed-card frenchie">
+        <div class="card-header">
+          <span class="emoji">🐾</span>
+          <h2>French Bulldog</h2>
+          <div class="tagline">The compact companion</div>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="stat-label">Lifespan</span>
+            <span class="stat-value">10–12 years</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Size</span>
+            <span class="stat-value">Small (16–28 lbs)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Height</span>
+            <span class="stat-value">11–13 inches</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Energy Level</span>
+            <span class="stat-value"><span class="badge badge-yellow">Moderate</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Exercise Needs</span>
+            <span class="stat-value"><span class="badge badge-green">Low–Moderate</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Shedding</span>
+            <span class="stat-value"><span class="badge badge-yellow">Moderate</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Trainability</span>
+            <span class="stat-value"><span class="badge badge-yellow">Moderate</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Good with Kids</span>
+            <span class="stat-value"><span class="badge badge-green">Yes</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Apartment Friendly</span>
+            <span class="stat-value"><span class="badge badge-green">Excellent</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Avg. Vet Costs</span>
+            <span class="stat-value"><span class="badge badge-red">Very High</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boxer -->
+      <div class="breed-card boxer">
+        <div class="card-header">
+          <span class="emoji">🥊</span>
+          <h2>Boxer</h2>
+          <div class="tagline">The loyal athlete</div>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="stat-label">Lifespan</span>
+            <span class="stat-value">10–12 years</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Size</span>
+            <span class="stat-value">Medium–Large (50–80 lbs)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Height</span>
+            <span class="stat-value">21–25 inches</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Energy Level</span>
+            <span class="stat-value"><span class="badge badge-red">Very High</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Exercise Needs</span>
+            <span class="stat-value"><span class="badge badge-red">High</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Shedding</span>
+            <span class="stat-value"><span class="badge badge-yellow">Moderate</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Trainability</span>
+            <span class="stat-value"><span class="badge badge-green">High</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Good with Kids</span>
+            <span class="stat-value"><span class="badge badge-green">Excellent</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Apartment Friendly</span>
+            <span class="stat-value"><span class="badge badge-yellow">Possible</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Avg. Vet Costs</span>
+            <span class="stat-value"><span class="badge badge-yellow">Moderate–High</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Score Comparison Bars -->
+    <div class="score-section">
+      <h3>📊 Trait Comparison</h3>
+
+      <div class="score-item">
+        <div class="score-label"><span>Playfulness</span><span>🐾 9/10 &nbsp;|&nbsp; 🥊 9/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:90%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:90%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Energy Level</span><span>🐾 5/10 &nbsp;|&nbsp; 🥊 9/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:50%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:90%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Trainability</span><span>🐾 6/10 &nbsp;|&nbsp; 🥊 9/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:60%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:90%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Apartment Friendliness</span><span>🐾 10/10 &nbsp;|&nbsp; 🥊 5/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:100%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:50%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Child Friendliness</span><span>🐾 8/10 &nbsp;|&nbsp; 🥊 10/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:80%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:100%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Overall Health</span><span>🐾 4/10 &nbsp;|&nbsp; 🥊 6/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:40%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:60%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="score-item">
+        <div class="score-label"><span>Loyalty / Bonding</span><span>🐾 9/10 &nbsp;|&nbsp; 🥊 10/10</span></div>
+        <div class="score-bars">
+          <div class="bar-wrap"><div class="bar-name">French Bulldog</div><div class="bar-bg"><div class="bar-fill frenchie" style="width:90%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-name">Boxer</div><div class="bar-bg"><div class="bar-fill boxer" style="width:100%"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Health Issues -->
+    <div class="health-grid">
+      <div class="health-card frenchie">
+        <h3>🐾 French Bulldog — Health Concerns</h3>
+        <div class="health-item"><div class="health-dot dot-red"></div><div>Brachycephalic syndrome — breathing difficulties</div></div>
+        <div class="health-item"><div class="health-dot dot-red"></div><div>IVDD — spinal/disc disease</div></div>
+        <div class="health-item"><div class="health-dot dot-red"></div><div>Very high vet bills — pet insurance strongly recommended</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Skin fold infections — require regular cleaning</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Eye problems — cherry eye, corneal ulcers</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Allergies — food and environmental</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Hip dysplasia and joint issues</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Cannot fly in cargo — breathing risk at altitude</div></div>
+      </div>
+
+      <div class="health-card boxer">
+        <h3>🥊 Boxer — Health Concerns</h3>
+        <div class="health-item"><div class="health-dot dot-red"></div><div>Heart conditions — dilated cardiomyopathy, aortic stenosis</div></div>
+        <div class="health-item"><div class="health-dot dot-red"></div><div>Higher cancer risk than most breeds</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Brachycephalic — moderate breathing issues in heat</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Hip dysplasia and joint issues</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Bloat (GDV) — stomach twisting, can be fatal</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Thyroid disorders</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Overheating — poor in hot climates</div></div>
+        <div class="health-item"><div class="health-dot dot-yellow"></div><div>Annual cardiac screenings recommended</div></div>
+      </div>
+    </div>
+
+    <!-- Verdict -->
+    <div class="verdict">
+      <h3>🏆 Which Breed is Right for You?</h3>
+      <p style="color:#888;font-size:14px;">Both breeds share the same 10–12 year lifespan and a deep loyalty to their families. The right choice depends on your lifestyle.</p>
+      <div class="verdict-grid">
+        <div class="verdict-item frenchie">
+          <h4>🐾 Choose a French Bulldog if...</h4>
+          <p>You live in an apartment, want a low-exercise companion, prefer a small dog, and are prepared for potential higher vet bills. Great for city living.</p>
+        </div>
+        <div class="verdict-item boxer">
+          <h4>🥊 Choose a Boxer if...</h4>
+          <p>You have space and an active lifestyle, want a highly trainable family dog, and can commit to daily exercise. Best with a yard and lots of playtime.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Prepared by PRAI | IT Operations Specialist | Purple Lotus Patient Center</div>
+
+</body>
+</html>
